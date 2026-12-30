@@ -2,7 +2,10 @@ name: attendance
 
 on:
   schedule:
-    - cron: '0 16 * * *'
+    # 北京时间 00:23（避开整点调度高峰）
+    - cron: '23 16 * * *'
+    # 北京时间 12:23 备用时段，主时段失败或被丢弃时兜底
+    - cron: '23 4 * * *'
   workflow_dispatch:
   workflow_call:
     secrets:
